@@ -19,7 +19,8 @@ namespace Application.TaskType.Commands.CreateTaskType
             var taskType = new Domain.Entities.TaskType
             {
                 Name = request.Name,
-                Description = request.Description
+                Description = request.Description,
+                CreatedAt = DateTime.UtcNow
             };
             await _taskTypeRepository.AddAsync(taskType);
         }

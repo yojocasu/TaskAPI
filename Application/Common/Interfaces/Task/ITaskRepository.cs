@@ -15,6 +15,7 @@ namespace Application.Common.Interfaces.Task
         System.Threading.Tasks.Task AddAsync(TaskEntity task);
         System.Threading.Tasks.Task UpdateAsync(TaskEntity task);
         System.Threading.Tasks.Task DeleteAsync(TaskEntity task);
-        
+        System.Threading.Tasks.Task<List<TaskEntity>> GetTasksByUserId(int userId);
+
     }
 }

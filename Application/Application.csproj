@@ -14,11 +14,4 @@
     <ProjectReference Include="..\Domain\Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="TaskType\Commands\DeleteTaskType\" />
-    <Folder Include="TaskType\Commands\UpdateTaskType\" />
-    <Folder Include="TaskType\DTOs\" />
-    <Folder Include="TaskType\Queries\" />
-  </ItemGroup>
-
 </Project>

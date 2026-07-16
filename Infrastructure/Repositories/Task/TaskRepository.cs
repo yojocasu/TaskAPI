@@ -45,6 +45,11 @@ namespace Infrastructure.Repositories.Task
             return await _context.Tasks.Where(x => x.ParentId == id).ToListAsync();
         }
 
+        public async Task<List<Domain.Entities.Task>> GetTasksByUserId(int userId)
+        {
+            return await _context.Tasks.Where(x => x.UserId == userId).ToListAsync();
+        }
+
         public async System.Threading.Tasks.Task UpdateAsync(Domain.Entities.Task task)
         {
             _context.Tasks.Update(task);
