@@ -1,0 +1,10 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Application.Task.Queries.GetByIdAsync
+{
+    public record GetTaskByIdRequest(int Id);
+}
