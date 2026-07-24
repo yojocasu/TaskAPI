@@ -1,5 +1,6 @@
 ﻿using Application.Common.Interfaces.TaskType;
 using Application.TaskType.DTOs;
+using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Application.TaskType.Queries.GetAll
 {
-    public class GetAllTaskTypesHandler
+    public class GetAllTaskTypesHandler : IRequestHandler<GetAllTaskTypesRequest, List<TaskTypeDto>>
     {
         private readonly ITaskTypeRepository _taskTypeRepository;
         public GetAllTaskTypesHandler(ITaskTypeRepository taskTypeRepository)
@@ -16,7 +17,7 @@ namespace Application.TaskType.Queries.GetAll
             _taskTypeRepository = taskTypeRepository;
         }
 
-        public async Task<List<TaskTypeDto>> Handle()
+        public async Task<List<TaskTypeDto>> Handle(GetAllTaskTypesRequest request, CancellationToken cancellationToken)
         {
             var taskTypes = await _taskTypeRepository.GetAllAsync();
             return taskTypes.Select(taskType => new TaskTypeDto

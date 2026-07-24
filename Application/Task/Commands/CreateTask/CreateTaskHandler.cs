@@ -1,4 +1,6 @@
 ﻿using Application.Common.Interfaces.Task;
+using Application.Task.DTOs;
+using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Application.Task.Commands.CreateTask
 {
-    public class CreateTaskHandler
+    public class CreateTaskHandler : IRequestHandler<CreateTaskRequest, Unit>
     {
         private readonly ITaskRepository _taskRepository;
 
@@ -16,7 +18,7 @@ namespace Application.Task.Commands.CreateTask
             _taskRepository = taskRepository;
         }
 
-        public async System.Threading.Tasks.Task Handle(CreateTaskRequest request)
+        public async System.Threading.Tasks.Task<Unit> Handle(CreateTaskRequest request, CancellationToken cancellationToken)
         {
             var task = new Domain.Entities.Task
             {
@@ -32,6 +34,8 @@ namespace Application.Task.Commands.CreateTask
                 CreatedAt = DateTime.Now
             };
             await _taskRepository.AddAsync(task);
+            return Unit.Value;
         }
+
     }
 }

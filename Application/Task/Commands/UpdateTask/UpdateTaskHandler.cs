@@ -1,4 +1,5 @@
 ﻿using Application.Common.Interfaces.Task;
+using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Application.Task.Commands.UpdateTask
 {
-    public class UpdateTaskHandler
+    public class UpdateTaskHandler : IRequestHandler<UpdateTaskRequest, Unit>
     {
         private readonly ITaskRepository _taskRepository;
 
@@ -16,12 +17,12 @@ namespace Application.Task.Commands.UpdateTask
             _taskRepository = taskRepository;
         }
 
-        public async System.Threading.Tasks.Task Handle(UpdateTaskRequest request)
+        public async System.Threading.Tasks.Task<Unit> Handle(UpdateTaskRequest request, CancellationToken cancellationToken)
         {
-            var task = await _taskRepository.GetByIdAsync(request.TaskId);
+            var task = await _taskRepository.GetByIdAsync(request.Id);
             if (task == null)
             {
-                throw new Exception($"Task with ID {request.TaskId} not found.");
+                throw new Exception($"Task with ID {request.Id} not found.");
             }
 
             task.Name = request.Name;
@@ -33,6 +34,7 @@ namespace Application.Task.Commands.UpdateTask
             task.TypeId = request.TaskTypeId;
             task.UpdatedAt = DateTime.UtcNow;
             await _taskRepository.UpdateAsync(task);
+            return Unit.Value;
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Application.Common.Interfaces.TaskState;
 using Application.TastState.DTOs;
+using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,14 +9,14 @@ using System.Threading.Tasks;
 
 namespace Application.TastState.Queries.GetById
 {
-    public class GetTaskStateByIdHandler
+    public class GetTaskStateByIdHandler : IRequestHandler<GetTaskStateByIdRequest, TaskStateDto>
     {
         private readonly ITaskStateRepository _taskStateRepository;
         public GetTaskStateByIdHandler(ITaskStateRepository taskStateRepository)
         {
             _taskStateRepository = taskStateRepository;
         }
-        public async Task<TaskStateDto> Handle(GetTaskStateByIdRequest request)
+        public async Task<TaskStateDto> Handle(GetTaskStateByIdRequest request, CancellationToken cancellationToken)
         {
             var taskState = await _taskStateRepository.GetByIdAsync(request.Id);
             if (taskState == null)

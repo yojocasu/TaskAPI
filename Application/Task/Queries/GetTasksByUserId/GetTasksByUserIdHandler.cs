@@ -1,5 +1,6 @@
 ﻿using Application.Common.Interfaces.Task;
 using Application.Task.DTOs;
+using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,14 +9,14 @@ using System.Threading.Tasks;
 
 namespace Application.Task.Queries.GetTasksByUserId
 {
-    public class GetTasksByUserIdHandler
+    public class GetTasksByUserIdHandler: IRequestHandler<GetTasksByUserIdRequest, List<TaskDto>>
     {
         private readonly ITaskRepository _taskRepository;
         public GetTasksByUserIdHandler(ITaskRepository taskRepository)
         {
             _taskRepository = taskRepository;
         }
-        public async Task<List<TaskDto>> Handle(GetTasksByUserIdRequest request)
+        public async Task<List<TaskDto>> Handle(GetTasksByUserIdRequest request, CancellationToken cancellationToken)
         {
             var tasks = await _taskRepository.GetTasksByUserId(request.userId);
             if (tasks == null || !tasks.Any())

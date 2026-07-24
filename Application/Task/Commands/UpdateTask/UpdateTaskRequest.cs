@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MediatR;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 namespace Application.Task.Commands.UpdateTask
 {
     public record UpdateTaskRequest(
-                                    int TaskId,
+                                    int Id,
                                     string Name,
                                     string Description,
                                     int Priority,
@@ -17,5 +18,5 @@ namespace Application.Task.Commands.UpdateTask
                                     int TaskTypeId,
                                     int TaskStateId,
                                     int? ParentTaskId
-                                );
+                                ) : IRequest<Unit>;
 }
