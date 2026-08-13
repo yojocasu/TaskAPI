@@ -7,13 +7,15 @@ using Application.Task.Queries.GetTasksByParentId;
 using Application.Task.Queries.GetTasksByUserId;
 using Application.TastState.Queries.GetAll;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using TaskAPI.Controllers.Base;
 
 namespace TaskAPI.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class TaskController : Controller
+    public class TaskController : BaseController
     {
         private readonly IMediator _mediator;
 

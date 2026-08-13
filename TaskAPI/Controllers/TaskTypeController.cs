@@ -1,17 +1,19 @@
-using System.Threading.Tasks;
-using MediatR;
-using Microsoft.AspNetCore.Mvc;
 using Application.TaskType.Commands.CreateTaskType;
-using Application.TaskType.Commands.UpdateTaskType;
 using Application.TaskType.Commands.DeleteTaskType;
+using Application.TaskType.Commands.UpdateTaskType;
 using Application.TaskType.Queries.GetAll;
 using Application.TaskType.Queries.GetById;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
+using TaskAPI.Controllers.Base;
 
 namespace TaskAPI.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class TaskTypeController : Controller
+    public class TaskTypeController : BaseController
     {
         private readonly IMediator _mediator;
 

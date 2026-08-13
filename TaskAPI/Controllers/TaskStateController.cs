@@ -1,17 +1,19 @@
-using System.Threading.Tasks;
-using MediatR;
-using Microsoft.AspNetCore.Mvc;
 using Application.TastState.Commands.CreateTaskState;
-using Application.TastState.Commands.UpdateTaskState;
 using Application.TastState.Commands.DeleteTaskState;
+using Application.TastState.Commands.UpdateTaskState;
 using Application.TastState.Queries.GetAll;
 using Application.TastState.Queries.GetById;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
+using TaskAPI.Controllers.Base;
 
 namespace TaskAPI.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class TaskStateController : Controller
+    public class TaskStateController : BaseController
     {
         private readonly IMediator _mediator;
 
