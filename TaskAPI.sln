@@ -13,11 +13,15 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "02-Infrastructure", "02-Inf
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "03-Presentation", "03-Presentation", "{A5DFDB9C-BDBD-4750-92F8-A9EECCC4E02E}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "04-Tests", "04-Tests", "{C1E77B0E-B1CA-4F9A-972E-19261CB9A175}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{7AD4DF0C-17C8-4E88-8407-51055D91C2F4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "Infrastructure\Infrastructure.csproj", "{005C1862-8856-4B01-85AF-AE692F6AED06}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "Application\Application.csproj", "{9A61D816-9CC1-4960-954E-A7352CCF6CEF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskAPI.Tests", "TaskAPI.Tests\TaskAPI.Tests.csproj", "{495B1E9D-7C34-4E72-B558-3E25B3EB7B2F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -41,6 +45,10 @@ Global
 		{9A61D816-9CC1-4960-954E-A7352CCF6CEF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9A61D816-9CC1-4960-954E-A7352CCF6CEF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9A61D816-9CC1-4960-954E-A7352CCF6CEF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{495B1E9D-7C34-4E72-B558-3E25B3EB7B2F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{495B1E9D-7C34-4E72-B558-3E25B3EB7B2F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{495B1E9D-7C34-4E72-B558-3E25B3EB7B2F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{495B1E9D-7C34-4E72-B558-3E25B3EB7B2F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -50,6 +58,7 @@ Global
 		{7AD4DF0C-17C8-4E88-8407-51055D91C2F4} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{005C1862-8856-4B01-85AF-AE692F6AED06} = {83AB4CE0-7E47-4647-8E73-3CC24DCF8242}
 		{9A61D816-9CC1-4960-954E-A7352CCF6CEF} = {61625401-7431-4D89-A22C-456EB46B2152}
+		{495B1E9D-7C34-4E72-B558-3E25B3EB7B2F} = {C1E77B0E-B1CA-4F9A-972E-19261CB9A175}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {98ACB819-4087-4A26-B9A5-7A20B6A7A171}
